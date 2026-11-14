@@ -34,6 +34,25 @@
                         <a href="{{ url('/about') }}"
                            class="nav-link {{ request()->is('about') ? 'active fw-bold' : '' }}">About</a>
                     </li>
+
+                    @guest
+                        <li class="nav-item">
+                            <a href="{{ route('login') }}"
+                               class="nav-link {{ request()->is('login') ? 'active fw-bold' : '' }}">Login</a>
+                        </li>
+                    @endguest
+
+                    @auth
+                        <li class="nav-item">
+                            <a href="{{ route('admin.dashboard') }}" class="nav-link">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="submit" class="nav-link btn btn-link">Logout</button>
+                            </form>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>

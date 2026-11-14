@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ProjectController extends Controller
 {
@@ -20,5 +21,15 @@ class ProjectController extends Controller
         $next = Project::where('id', '>', $id)->orderBy('id')->first();
 
         return view('page.project-detail', compact('project', 'prev', 'next'));
+    }
+
+    public function exportPdf()
+    {
+        $projects = Project::all();
+
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
+                  ->setPaper('a4', 'landscape');
+
+        return $pdf->download('data-project.pdf');
     }
 }
