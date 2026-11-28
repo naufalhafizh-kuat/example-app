@@ -24,10 +24,13 @@ Route::get('/project/{id}', [ProjectController::class, 'show'])->name('project.s
 Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
 
-   Route::get('projects/pdf', [AdminProjectController::class, 'exportPdf'])
-    ->name('admin.projects.pdf');
+    Route::get('projects/pdf', [AdminProjectController::class, 'exportPdf'])
+        ->name('admin.projects.pdf');
 
     Route::resource('projects', AdminProjectController::class)
         ->except('show')
         ->names('admin.projects');
+
+    // Halaman Data User (CRUD lewat AJAX ke /api/users)
+    Route::view('users', 'admin.users.index')->name('admin.users.index');
 });

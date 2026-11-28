@@ -53,11 +53,12 @@
 
 <div class="d-flex">
     {{-- SIDEBAR --}}
-    <div class="sidebar">
-        <div class="menu-title">ADMIN MENU</div>
-        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard</a>
-        <a href="{{ route('admin.projects.index') }}" class="{{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">Data Project</a>
-    </div>
+   <div class="sidebar">
+    <div class="menu-title">ADMIN MENU</div>
+    <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard</a>
+    <a href="{{ route('admin.projects.index') }}" class="{{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">Data Project</a>
+    <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">Data Users</a>
+</div>
 
     {{-- ISI --}}
     <div class="flex-grow-1 p-4">
